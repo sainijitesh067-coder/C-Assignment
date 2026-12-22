@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Question 32</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="detail-page">
+<!-- <a href="../index.html" target="_top" class="back-btn">← Back to Home</a>
+<h2>Question 32</h2> -->
+<h3>Question:</h3>
+<p>Q.8 WAP to input a number from user and print its binary number
+</p>
+<h3>Code</h3>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+void main()
+{
+ int n, i, t;
+ char out[33];
+ printf("Enter a Number For Find Binary-- n");
+ scanf("%d",&n);
+ t = n;
+ printf("\nValue of N is -- %d\n\n",n);
+ for( i = 0 ; n > 0 ; (n = n / 2),i++){
+ out[i] = 48 + (n % 2);
+ }
+ out[i] = '\0';
+ strrev(out);
+ printf("Binary of %d is --%s\n",t,out);
+}
+</code></pre>
+<h3>Sample Output:</h3>
+<pre class="pre1">
+Enter a Number For Find Binary-- n64
+
+Value of N is -- 64
+
+Binary of 64 is --1000000
+</pre>
+</div>
+</body>
+</html>

@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+    --bg: #101a2e;
+    --panel: #18253f;
+    --line: #2c3d60;
+    --text: #e8eefb;
+    --muted: #9fb0d0;
+    --accent: #ffb454;
+    --code-bg: #0a1122;
+    --ui: 'Poppins', system-ui, sans-serif;
+    --code: 'Fira Code', Consolas, monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    min-height: 100vh;
+    font-family: var(--ui);
+    background: var(--bg);
+    color: var(--text);
+}
+
+* { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+
+/* Main page layout */
+body:has(.main-container) {
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+.top-header {
+    padding: 18px 24px;
+    background: var(--panel);
+    border-bottom: 3px solid var(--accent);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 20px;
+}
+.top-header h1 { font-size: 1.7rem; font-weight: 700; }
+.top-header p { color: var(--muted); }
+
+.main-container {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 230px;
+    flex-shrink: 0;
+    overflow-y: auto;
+    padding: 14px 10px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+.sidebar h2 { font-size: 1.1rem; padding: 0 10px 12px; }
+
+.sidebar a {
+    display: block;
+    padding: 10px 12px;
+    margin-bottom: 4px;
+    border-left: 3px solid transparent;
+    border-radius: 6px;
+    color: var(--muted);
+    text-decoration: none;
+    font-family: var(--code);
+    font-size: .95rem;
+    transition: background .15s, color .15s;
+}
+.sidebar a:hover { background: var(--line); color: var(--text); }
+.sidebar a:focus-visible { outline: 2px solid var(--accent); }
+.sidebar a:focus,
+.sidebar a:active {
+    background: var(--code-bg);
+    border-left-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Program window */
+.content {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+}
+/* Shows until a program is opened */
+.content::before {
+    content: "Program dekhne ke liye list se koi ek chuniye";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    text-align: center;
+    color: var(--muted);
+}
+.program-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: 0;
+}
+
+footer {
+    padding: 10px;
+    text-align: center;
+    font-size: .9rem;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+}
+
+/* Assignment pages */
+body:has(.detail-page) { background: var(--code-bg); }
+
+.detail-page { padding: 28px; max-width: 900px; line-height: 1.7; }
+.detail-page h2 {
+    font-size: 1.6rem;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+}
+.detail-page h3 {
+    color: var(--accent);
+    font-size: 1.15rem;
+    margin: 24px 0 8px;
+}
+.detail-page p { color: #c9d5ee; font-size: 1.05rem; }
+
+.detail-page pre {
+    font-family: var(--code);
+    font-size: .95rem;
+    line-height: 1.6;
+    padding: 18px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+/* Output box */
+.detail-page .pre1,
+.detail-page .out {
+    color: #8be39b;
+    border-left: 4px solid #8be39b;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    body:has(.main-container) { height: auto; display: block; }
+    .top-header { padding: 14px; }
+    .top-header h1 { font-size: 1.35rem; }
+    .main-container { flex-direction: column; padding: 10px; }
+    .sidebar { width: 100%; max-height: 230px; }
+    .content { flex: none; height: 70vh; }
+    .detail-page { padding: 16px; }
+    .detail-page pre { font-size: .8rem; }
+}
