@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Question 51</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="detail-page">
+<!-- <a href="../index.html" target="_top" class="back-btn">← Back to Home</a>
+<h2>Question 51</h2> -->
+<h3>Question:</h3>
+<p>Q.18 WAP to input a String from user and print it in the following pattern. (Example: Input Data – DOG, Output – D, DO, DOG, O, OG, G).</p>
+<h3>C Program:</h3>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+void main()
+{
+ char c[10], t[10];
+ int i,j,k;
+ printf("Enter a String --");
+ gets(c);
+ printf("\n\nSeries of String is -- \n\n");
+ for( i = 0 ; c[i]!='\0' ; i++){
+ for( j=i , k=0 ; c[j]!='\0' ; j++){
+ t[k++] = c[j];
+ t[k] = '\0';
+ printf("%s ",t);
+ }
+ }
+}
+</code></pre>
+<h3>Sample Output:</h3>
+<pre class="pre1">
+Enter a String Name--Jitesh
+
+
+Series of String is --
+Ji Jit Jite Jites Jitesh i it ite ites itesh t te tes tesh e es esh s sh h 
+</pre>
+</div>
+</body>
+</html>

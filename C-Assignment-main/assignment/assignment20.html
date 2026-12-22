@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Question 62</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="detail-page">
+<!-- <a href="../index.html" target="_top" class="back-btn">← Back to Home</a>
+<h2>Question 62</h2> -->
+<h3>Question:</h3>
+<p>Q.20 WAP to input a limit from user and print Fibonacci Series.</p>
+<h3>Code</h3>
+<pre><code>#include &lt;stdio.h&gt;
+void main()
+{
+ int n , i , a = 0, b = 1,c;
+ printf("Enter a Limit ---");
+ scanf("%d",&n);
+ printf("Fibonacci Series are --- \n\n");
+ for( i = 0 ; i <= n ; i++ ){
+ if( i <= 1)
+ printf("%d ",i);
+ else{
+ c = a+b;
+ printf("%d ",c);
+ a = b;
+ b = c;
+ }
+ }
+}
+</code></pre>
+<h3>Sample Output:</h3>
+<pre class="pre1">
+Enter a Limit --- 10
+Fibonacci Series are ---
+
+0 1 1 2 3 5 8 13 21 34 55
+</pre>
+</div>
+</body>
+</html>

@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Question 43</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="detail-page">
+<!-- <a href="../index.html" target="_top" class="back-btn">← Back to Home</a>
+<h2>Question 43</h2> -->
+<h3>Question:</h3>
+<p>Q.15 WAP to input 10 elements from user and sort it in ascending order and print it using Selection Sort & bubble sort. (Choose sorting option from user)
+</p>
+<h3>Code</h3>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+void selectionsorting();
+void bubblesorting();
+void insertionsorting();
+
+void main()
+{
+    char c;
+
+    system("cls");
+
+    printf("Sorting Algorithm Application..\n\n");
+
+    printf("1. Selection Sorting\n");
+    printf("2. Bubble Sorting\n");
+    printf("3. Insertion Sorting\n");
+
+    c = getch();
+
+    if(c == '1')
+    {
+        selectionsorting();
+    }
+    else if(c == '2')
+    {
+        bubblesorting();
+    }
+    else if(c == '3')
+    {
+        insertionsorting();
+    }
+
+    printf("\n\nDo you want to continue. Press 1 else any key..\n");
+
+    c = getch();
+
+    if(c == '1')
+        main();
+}
+
+void selectionsorting()
+{
+    system("cls");
+
+    int arr[10];
+    int i, j, temp;
+
+    printf("Selection Sorting..\n\n");
+    printf("Enter Array Elements..\n");
+
+    for(i = 0; i < 10; i++)
+    {
+        scanf("%d", &arr[i]);
+    }
+
+    printf("Array Elements are --\n\n");
+
+    for(i = 0; i < 10; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+
+    for(i = 0; i < 10; i++)
+    {
+        for(j = i + 1; j < 10; j++)
+        {
+            if(arr[i] > arr[j])
+            {
+                temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+            }
+        }
+    }
+
+    printf("\n\nAfter Selection Sorting Array Elements Are--\n");
+
+    for(i = 0; i < 10; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+}
+
+void bubblesorting()
+{
+    system("cls");
+
+    int arr[10];
+    int i, j, temp;
+
+    printf("Bubble Sorting..\n\n");
+    printf("Enter Array Elements..\n");
+
+    for(i = 0; i < 10; i++)
+    {
+        scanf("%d", &arr[i]);
+    }
+
+    printf("Array Elements are --\n\n");
+
+    for(i = 0; i < 10; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+
+    for(i = 0; i < 9; i++)
+    {
+        for(j = 0; j < 9 - i; j++)
+        {
+            if(arr[j] > arr[j + 1])
+            {
+                temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+
+    printf("\n\nAfter Bubble Sorting Array Elements Are--\n");
+
+    for(i = 0; i < 10; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+}
+
+void insertionsorting()
+{
+    system("cls");
+
+    int arr[10];
+    int i, j, temp;
+
+    printf("Insertion Sorting..\n\n");
+    printf("Enter Array Elements..\n");
+
+    for(i = 0; i < 10; i++)
+    {
+        scanf("%d", &arr[i]);
+    }
+
+    printf("Array Elements are --\n\n");
+
+    for(i = 0; i < 10; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+
+    for(i = 1; i < 10; i++)
+    {
+        temp = arr[i];
+        j = i - 1;
+
+        while(j >= 0 && arr[j] > temp)
+        {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+
+        arr[j + 1] = temp;
+    }
+
+    printf("\n\nAfter Insertion Sorting Array Elements Are--\n");
+
+    for(i = 0; i < 10; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+}
+</code></pre>
+<h3>Sample Output:</h3>
+<pre class="pre1">
+Sorting Algorithem Application..
+
+1. Selection Sorting
+2. Bubble Sorting
+3. Insertion Sorting
+
+Selection Sorting..
+
+Enter Array Elements..
+43
+67
+64
+788
+643
+4678
+434
+567
+432
+567
+Array Elements are --
+
+43 67 64 788 643 4678 434 567 432 567
+
+After Selection Sorting Array Elements Are--
+43 64 67 432 434 567 567 643 788 4678
+
+Do you want to continue. Press 1 else any key..
+
+--------------------------------------------------
+
+Bubble Sorting..
+
+Enter Array Elements..
+76
+67
+45
+43
+12
+32
+98
+87
+536
+54
+Array Elements are --
+
+76 67 45 43 12 32 98 87 536 54
+
+After Bubble Sorting Array Elements Are--
+54 87 98 536 43 76 45 67 32 12
+
+Do you want to continue. Press 1 else any key..
+
+--------------------------------------------------
+
+
+Insertion Sorting..
+
+Enter Array Elements..
+5
+54
+5
+3
+8
+56
+87
+342
+56
+7
+Array Elements are --
+
+5 54 5 3 8 56 87 342 56 7
+
+After Insertion Sorting Array Elements Are--
+5 5 3 87 56 7 8 342 54 56
+
+Do you want to continue. Press 1 else any key..
+
+</pre>
+</div>
+</body>
+</html>
